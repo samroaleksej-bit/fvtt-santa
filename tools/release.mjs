@@ -17,7 +17,7 @@ for(const [gen,core,sys] of [[12,'12.343','v0.92.4'],[13,'13.351','v0.93.2'],[14
  meta.download=meta.url+'/releases/download/v'+meta.version+'/santa-v'+gen+'-'+meta.version+'.zip';
  write('module-v'+gen+'.json',meta);
  write(dir+'/module.json',meta);
- for(const f of ['compendiums.mjs','armor.mjs','gift.mjs','vendor','sounds','icons','tokens','ui.css','screen.mjs','unbox.mjs','santa.mjs','delivery.mjs','actions.mjs','catalog.json','README.md'])fs.cpSync(f,dir+'/'+f,{recursive:true});
+ for(const f of ['lang','i18n.mjs','compendiums.mjs','armor.mjs','gift.mjs','vendor','sounds','icons','tokens','ui.css','screen.mjs','unbox.mjs','santa.mjs','delivery.mjs','actions.mjs','catalog.json','README.md'])fs.cpSync(f,dir+'/'+f,{recursive:true});
  const catalog=read('catalog.json');
  for(const v of fleet){
   const x=catalog.find(x=>x.key===v.entry);
@@ -52,6 +52,7 @@ with zipfile.ZipFile(sys.argv[2]) as z:
  z.extractall(src.parent/'check')`,dir,zip]);
  const test=base+'/check/santa';
  assert.deepEqual(read(test+'/module.json'),meta);
+ for(const lang of meta.languages)assert.deepEqual(read(test+'/'+lang.path),read(lang.path));
  for(const f of meta.esmodules)assert(fs.existsSync(test+'/'+f));
  await extractPack(test+'/packs/gifts',base+'/read',{documentType:'Item'});
  const docs=fs.readdirSync(base+'/read').map(f=>read(base+'/read/'+f)).filter(x=>x._key.startsWith('!items!'));

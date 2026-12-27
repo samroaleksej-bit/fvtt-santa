@@ -1,11 +1,11 @@
 {
   "name": "fvtt-santa",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "private": true,
   "type": "module",
   "scripts": {
     "build": "node tools/release.mjs",
-    "test": "node tools/tests.mjs && node tools/courier-test.mjs"
+    "test": "node tools/tests.mjs && node tools/courier-test.mjs && node tools/locale-test.mjs"
   },
   "devDependencies": {
     "@foundryvtt/foundryvtt-cli": "3.0.5"

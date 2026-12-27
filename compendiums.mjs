@@ -1,3 +1,4 @@
+import {tr,language} from './i18n.mjs';
 // Only the GM resolves external items. No pack document or index is broadcast.
 const allowed=new Set(['ammo','armor','clothing','cyberdeck','cyberware','drug','gear','itemUpgrade','program','vehicle','weapon']);
 const fields=['system.price.market','system.core','system.installedItems.list'];
@@ -20,16 +21,16 @@ export function listSources(){
  if(!game.user.isGM||!game.packs)return [];
  return Array.from(game.packs.values()).filter(available)
   .map(p=>({id:p.collection,label:label(p),group:p.metadata?.packageName||p.collection.split('.')[0]}))
-  .sort((a,b)=>a.group.localeCompare(b.group,'ru')||a.label.localeCompare(b.label,'ru'));
+  .sort((a,b)=>a.group.localeCompare(b.group,language())||a.label.localeCompare(b.label,language()));
 }
 function requirePack(id){
  const p=game.user.isGM&&game.packs.get(id);
- if(!available(p))throw Error('Компендиум недоступен. Проверь, что его модуль включён.');
+ if(!available(p))throw Error(tr('packError'));
  return p;
 }
 function brief(d){
  const cost=d.system?.price?.market;
- return {name:String(d.name||'Предмет'),type:d.type,img:d.img||'icons/svg/item-bag.svg',
+ return {name:String(d.name||tr('item')),type:d.type,img:d.img||'icons/svg/item-bag.svg',
   cost:cost!=null&&cost!==''&&Number.isFinite(Number(cost))?Number(cost):null};
 }
 export async function listItems(id){
@@ -40,17 +41,17 @@ export async function listItems(id){
   const key='Compendium.'+id+'.Item.'+d._id;
   if(!splitItem(key))continue;
   items.push({...brief(d),key,external:true,pool:true,pack:id,origin:label(p),
-   note:d.type==='vehicle'?'В инвентарь попадёт карточка транспорта. Гараж доступен для машин S.A.N.T.A.':'Копия предмета попадёт в инвентарь персонажа.'});
+   note:d.type==='vehicle'?tr('externalCar'):tr('externalItem')});
  }
  return items.sort((a,b)=>a.name.localeCompare(b.name,'ru',{numeric:true}));
 }
 export async function resolveItem(key){
  const ref=splitItem(key);
- if(!ref)throw Error('Неверная ссылка на предмет.');
+ if(!ref)throw Error(tr('invalid'));
  const p=requirePack(ref.pack);
  const doc=await p.getDocument(ref.id);
- if(!doc||doc.documentName!=='Item'||doc.uuid!==key)throw Error('Предмет исчез из компендиума. Выбери другой или восстанови оригинал.');
- if(!supported(doc))throw Error('Можно дарить только отдельные предметы без установленных вложений.');
+ if(!doc||doc.documentName!=='Item'||doc.uuid!==key)throw Error(tr('gone'));
+ if(!supported(doc))throw Error(tr('nested'));
  return doc;
 }
 export function describeTicket(r){
@@ -66,7 +67,7 @@ export function describeTicket(r){
   const row=game.packs.get(ref.pack)?.index?.get(ref.id);
   if(row)return brief(row);
  }
- return {name:'Предмет из компендиума',img:'icons/svg/item-bag.svg',cost:null,stat:'Подарок'};
+ return {name:tr('packItem'),img:'icons/svg/item-bag.svg',cost:null,stat:tr('gift')};
 }
 export function saveReceipt(r,item){
  if(splitItem(r.key))r.receipt=brief(item);

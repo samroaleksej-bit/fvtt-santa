@@ -1,11 +1,10 @@
+import {tr,language,localizeEntry} from './i18n.mjs';
 import {audio,sound,sparkles} from './unbox.mjs';
 import {createParcel} from './gift.mjs';
 const esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const btn=(a,t,c='',off=false)=>`<button type="button" data-a="${esc(a)}" class="${c}" ${off?'disabled':''}>${t}</button>`;
-const price=n=>n==null?'Цена не указана':n.toLocaleString('ru')+' eb';
+const price=n=>n==null?tr('noPrice'):n.toLocaleString(language())+' eb';
 const books={redmas:'REDmas',cutiemas:'Cutiemas',vehiclemas:'Vehiclemas',gunmas:'Gunmas',gearmas:'Gearmas',cybermas:'Cybermas'};
-const types={clothing:'Одежда',cyberdeck:'Кибердеки',drug:'Препараты',program:'Программы',weapon:'Оружие',armor:'Броня',cyberware:'Импланты',vehicle:'Транспорт',itemUpgrade:'Улучшения',gear:'Снаряжение',ammo:'Боеприпасы'};
-const states={sent:'Ждёт открытия',issuing:'Идёт выдача',done:'В инвентаре',revoked:'Отозвано'};
 const options=(dict,val)=>Object.entries(dict).map(([k,v])=>`<option value="${k}" ${val===k?'selected':''}>${v}</option>`).join('');
 const mark='<span class="mark"><svg width="32" height="32" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3"><path d="M4 13H36V20H4ZM7 20V34H33V20M20 13V34M20 13C4 13 8 -3 20 13C32 -3 36 13 20 13Z"/></svg></span>';
 // Original skyline. Leave the centre clear for the reward.
@@ -29,8 +28,11 @@ const skyline=`<svg class="skyline" aria-hidden="true" viewBox="0 0 600 340" pre
  </g>
  <path stroke="#64fcff" opacity=".8" d="M0 264H600"/>
 </svg>`;
-const stamp=r=>new Date(r.at).toLocaleString('ru',{timeZone:'Europe/Moscow',dateStyle:'short',timeStyle:'short'})+' МСК';
+const stamp=r=>new Date(r.at).toLocaleString(language(),{timeZone:'Europe/Moscow',dateStyle:'short',timeStyle:'short'})+tr('msk');
 export function makeUI(io){
+const types={clothing:tr('clothing'),cyberdeck:tr('cyberdeck'),drug:tr('drug'),program:tr('program'),weapon:tr('weapon'),armor:tr('armor'),cyberware:tr('cyberware'),vehicle:tr('vehicle'),itemUpgrade:tr('itemUpgrade'),gear:tr('gear'),ammo:tr('ammo')};
+const states={sent:tr('sent'),issuing:tr('issuing'),done:tr('done'),revoked:tr('revoked')};
+
  const host=document.createElement('div');host.id='santa-special-delivery';
  const shadow=host.attachShadow({mode:'open'}),style=document.createElement('style'),root=document.createElement('div');style.textContent=io.css;shadow.append(style,root);document.body.append(host);
  let shelf='',modal='',tiles=true;let tab='',picked='thermal',selected=[],book='',type='',q='',cap='',day=0,focus='',busy=false,message='',started=0,timeout,finish,volume=io.getSetting('volume'),still=io.getSetting('still'),seen=new Set(),roster=[],restore;
@@ -47,12 +49,13 @@ export function makeUI(io){
    console.warn('S.A.N.T.A. • WebGL',e);
   }
  }
- let note='С Рождеством, чумба! В этом году ты вёл себя хорошо. По меркам Найт-Сити.';
- const all=io.entries.slice().sort((a,b)=>Object.keys(books).indexOf(a.book)-Object.keys(books).indexOf(b.book));
+ let note=tr('greeting');
+ host.lang=language();
+ const all=io.entries.map(localizeEntry).sort((a,b)=>Object.keys(books).indexOf(a.book)-Object.keys(books).indexOf(b.book));
  const builtIn=new Map(all.map(x=>[x.key,x]));
  let sourceId='',external=[],loading=false,revision=0,loadError='';
  const get=k=>builtIn.get(k)||external.find(x=>x.key===k);
- const ticketItem=r=>builtIn.get(r.key)||io.describeTicket?.(r)||get(r.key)||{name:'Подарок',img:'icons/svg/item-bag.svg',cost:null};
+ const ticketItem=r=>builtIn.get(r.key)||io.describeTicket?.(r)||get(r.key)||{name:tr('gift'),img:'icons/svg/item-bag.svg',cost:null};
  function pool(){
   if(loading)return [];
   if(sourceId)return external;
@@ -73,8 +76,8 @@ export function makeUI(io){
    html+='<option value="'+esc(p.id)+'" '+(p.id===sourceId?'selected':'')+'>'+esc(p.label)+'</option>';
   }
   if(group)html+='</optgroup>';
-  const local=shelf?'<option value="" selected disabled>'+esc(current()?.name||'Транспорт')+'</option>':'';
-  return '<div class="packbar"><label for="pack">Источник</label><select id="pack" aria-label="Компендиум">'+local+'<option value="@santa">S.A.N.T.A. · Все предметы</option>'+html+'</select>'+'<button type="button" class="refresh" data-a="reloadPack" title="Обновить список" aria-label="Обновить список" '+(loading?'disabled':'')+'>↻</button>'+'</div>';
+  const local=shelf?'<option value="" selected disabled>'+esc(current()?.name||tr('vehicle'))+'</option>':'';
+  return `<div class="packbar"><label for="pack">${tr('source')}</label><select id="pack" aria-label="${tr('pack')}">${local}<option value="@santa">${tr('allSource')}</option>${html}</select><button type="button" class="refresh" data-a="reloadPack" title="${tr('reload')}" aria-label="${tr('reload')}" ${loading?'disabled':''}>↻</button></div>`;
  }
  async function browse(id='',folder='',reset=true){
   const request=++revision;
@@ -90,8 +93,8 @@ export function makeUI(io){
    const keep=new Set(wanted);
    external=loaded.flatMap(r=>r.status==='fulfilled'?r.value:[]).filter(x=>id||keep.has(x.key));
    const failed=loaded.find(r=>r.status==='rejected');
-   if(failed)loadError=failed.reason?.message||'Ошибка чтения компендиума.';
-   if(folder&&wanted.some(k=>!get(k)))message='Часть предметов недоступна. Проверь исходные компендиумы.';
+   if(failed)loadError=failed.reason?.message||tr('readError');
+   if(folder&&wanted.some(k=>!get(k)))message=tr('missingSome');
   }
   refreshSelection();render();
   const list=root.querySelector('#items');if(list&&reset)list.scrollTop=0;
@@ -104,11 +107,11 @@ export function makeUI(io){
  const key=t=>t.u+'_'+t.a;
  const targets=()=>roster.filter(t=>selected.includes(key(t)));
  const sameDay=t=>day&&io.read().some(r=>r.day===day&&r.a===t.a&&r.state!=='revoked');
- const header=(nav)=>`<header>${mark}<div class="grow"><div class="brand">S.A.N.T.A.</div><small>SPECIAL DELIVERY</small></div>${nav}<div class="tools">${btn('sound',volume?'Звук вкл.':'Без звука','small')}${btn('close','×','close')}</div></header>`;
+ const header=(nav)=>`<header>${mark}<div class="grow"><div class="brand">S.A.N.T.A.</div><small>SPECIAL DELIVERY</small></div>${nav}<div class="tools">${btn('sound',volume?tr('sound'):tr('muted'),'small')}${btn('close','×','close')}</div></header>`;
  const scene=(mode='',x)=>`<div class="stage ${mode}">${skyline}<div class="stars"></div><i class="corners"></i><small class="hud">NIGHT CITY　2045</small><div class="standby">${mark}</div>${x?'<div class="wave"></div><div class="burst">'+sparkles()+'</div><img class="prize '+(x.car?'vehicle':'')+'" alt="" src="'+esc(io.image(x.car?.art||x.img))+'">':''}</div>`;
  function toast(){
   const a=inbox();if(!a.length){close();return}
-  tab='toast';audio(volume/100);root.innerHTML=`<aside class="toast"><small class="ice">S.A.N.T.A.　/　ВХОДЯЩИЕ　·　${a.length}</small><h2>Тебе посылка, ${esc(io.name(a[0]))}!</h2><p class="hint">Доставка из Найт-Сити</p><div class="flex">${btn('go','Посмотреть','main grow')}${btn('close','Позже')}</div></aside>`;
+  tab='toast';audio(volume/100);root.innerHTML=`<aside class="toast"><small class="ice">${tr('inbox')}${a.length}</small><h2>${tr('arrival',{name:esc(io.name(a[0]))})}</h2><p class="hint">${tr('fromCity')}</p><div class="flex">${btn('go',tr('view'),'main grow')}${btn('close',tr('later'))}</div></aside>`;
  }
  const art=x=>io.image(x.car?.art||x.img);
  const shelves=()=>io.folders?.()||[];
@@ -117,48 +120,48 @@ export function makeUI(io){
   const a=candidates();if(!a.includes(get(picked)))picked=a[0]?.key;
  }
  function rows(){
-  if(loading)return '<div class="empty" role="status">Читаю компендиум…</div>';
+  if(loading)return `<div class="empty" role="status">${tr('loading')}</div>`;
   if(loadError&&sourceId)return '<div class="empty">'+esc(loadError)+'</div>';
-  if(sourceId&&!external.length)return '<div class="empty">В этом компендиуме нет отдельных предметов для инвентаря. Выбери другой источник.</div>';
+  if(sourceId&&!external.length)return `<div class="empty">${tr('emptyPack')}</div>`;
   return candidates().map(x=>`<button draggable="false" data-a="pick/${esc(x.key)}" class="row goods ${x.key===picked?'selected':''}">
    <img draggable="false" class="${x.car?'car':''}" alt="" src="${esc(art(x))}">
    <span class="grow"><small>${x.external?esc(types[x.type]||x.type):shelf==='cars'?('SP '+x.car.sp+' · '+x.car.hp+' SDP'):books[x.book]+(type?'':' · '+types[x.type])}</small><b>${esc(x.name)}</b></span>
-   <span class="cost">${price(x.cost)}</span></button>`).join('')||`<div class="empty">${current()&&!current().keys.length?'Папка пока пуста. Открой «Все предметы» и перетащи сюда нужные карточки.':'По этим условиям ничего не найдено.'}</div>`;
+   <span class="cost">${price(x.cost)}</span></button>`).join('')||`<div class="empty">${current()&&!current().keys.length?tr('emptyFolder'):tr('noMatches')}</div>`;
  }
  function summary(){
   const x=get(picked);
-  if(loading||!x)return '<p class="empty">Выбери предмет в библиотеке.</p>';
+  if(loading||!x)return `<p class="empty">${tr('pick')}</p>`;
   const v=x.car;
   return `<div class="display ${v?'transport':''}"><small class="stamp">${x.external?esc(x.origin):books[x.book]+'　/　'+String(x.page).padStart(2,'0')}</small>
    <div class="target" aria-hidden="true"></div><img alt="" src="${esc(art(x))}"><small class="stamp right">${price(x.cost)}</small></div>
-   <div class="titleline"><b>${esc(x.name)}</b>${btn('organize','＋ Папка','small',!io.lead())}</div>
-   ${v?`<div class="spec">${[['SDP',v.hp],['SP',v.sp],['MOVE',v.move],['МЕСТ',v.seats]].map(([n,z])=>'<div><small>'+n+'</small><b>'+z+'</b></div>').join('')}</div><p class="hint">Предмет и машина в гараже игрока</p>`:`<p class="hint">${esc(x.stat||types[x.type])} · ${esc(x.note)}</p>`}`;
+   <div class="titleline"><b>${esc(x.name)}</b>${btn('organize',tr('folder'),'small',!io.lead())}</div>
+   ${v?`<div class="spec">${[['SDP',v.hp],['SP',v.sp],['MOVE',v.move],[tr('seats'),v.seats]].map(([n,z])=>'<div><small>'+n+'</small><b>'+z+'</b></div>').join('')}</div><p class="hint">${tr('garageHint')}</p>`:`<p class="hint">${esc(x.stat||types[x.type])} · ${esc(x.note)}</p>`}`;
  }
  function folderDialog(){
   if(!modal)return '';
   const f=current();
-  const title=modal==='organize'?'Добавить в папки':modal==='rename'?'Переименовать папку':modal==='remove'?'Удалить папку?':'Новая папка';
+  const title=modal==='organize'?tr('organize'):modal==='rename'?tr('renameFolder'):modal==='remove'?tr('removeFolder'):tr('newFolder');
   return `<div class="back dialog"><div class="panel editor"><div class="flex"><h2 class="grow">${title}</h2>${btn('dismiss','×','close')}</div>
-    ${modal==='organize'?`<p class="hint">${esc(get(picked)?.name)}</p><div class="list">${shelves().map(s=>`<label class="row"><input name="folder" type="checkbox" value="${esc(s.id)}" ${s.keys.includes(picked)?'checked':''}>${esc(s.name)}</label>`).join('')}</div>${btn('newFor','＋ Создать папку','wide')}`:modal==='remove'?`<p>Удалить «${esc(f.name)}»? Все предметы останутся в библиотеке.</p>`:`<input class="wide" id="folderName" maxlength="36" placeholder="Например, Для кочевников" value="${esc(modal==='rename'?f.name:'')}">`}
-    <p class="hint red">${esc(message)}</p><div class="actions">${btn('dismiss','Отмена')+btn('saveFolder',modal==='remove'?'Удалить':'Сохранить','main grow')}</div></div></div>`;
+    ${modal==='organize'?`<p class="hint">${esc(get(picked)?.name)}</p><div class="list">${shelves().map(s=>`<label class="row"><input name="folder" type="checkbox" value="${esc(s.id)}" ${s.keys.includes(picked)?'checked':''}>${esc(s.name)}</label>`).join('')}</div>${btn('newFor',tr('makeFolder'),'wide')}`:modal==='remove'?`<p>${tr('removeConfirm',{name:esc(f.name)})}</p>`:`<input class="wide" id="folderName" maxlength="36" placeholder="${tr('example')}" value="${esc(modal==='rename'?f.name:'')}">`}
+    <p class="hint red">${esc(message)}</p><div class="actions">${btn('dismiss',tr('cancel'))+btn('saveFolder',modal==='remove'?tr('delete'):tr('save'),'main grow')}</div></div></div>`;
  }
  function compose(){
   roster=io.players();const f=current();
   return `<div class="grid">
-  <section class="panel side"><div class="flex between"><h2>Получатели <em>${targets().length}</em></h2>${btn('all',targets().length&&targets().length===new Set(roster.filter(t=>!sameDay(t)).map(t=>t.a)).size?'Снять':'Все','link')}</div>
-  <div class="list people">${roster.map((t,i)=>btn('to/'+i,`<span class="avatar">${esc(t.name[0])}<i class="${t.online?'live':''}"></i></span><span class="grow"><b>${esc(t.name)}</b><small>${esc(t.user)}</small></span><span class="tick">${sameDay(t)?'✓':selected.includes(key(t))?'✓':''}</span>`,'row '+(selected.includes(key(t))?'selected':''),sameDay(t))).join('')||'<p class="hint">Назначь игроку права владельца персонажа.</p>'}</div>
-  <div class="flex between"><h2>Мои папки</h2>${btn('new','＋ Создать','link',!io.lead())}</div>
-  <div class="list shelves">${[['','Все предметы',all.length],['cars','Транспорт',all.filter(x=>x.car).length],...shelves().map(t=>[t.id,t.name,t.keys.length])].map(([id,n,total])=>btn('folder/'+id,`<span class="folderIcon"></span><span class="grow">${esc(n)}</span><small>${total}</small>`,'row shelf '+(!sourceId&&shelf===id?'active':''))).join('')}</div>
-  ${f?`<div class="flex">${btn('rename','Переименовать','link',!io.lead())}${btn('remove','Удалить','link red',!io.lead())}</div>`:'<p class="hint">Перетащи предмет в свою папку или нажми «＋ Папка».</p>'}
-  <label class="lim">Лимит на подарок, eb<input class="wide" id="cap" type="number" min="0" value="${esc(cap)}" placeholder="Без лимита"></label>
+  <section class="panel side"><div class="flex between"><h2>${tr('recipients')}<em>${targets().length}</em></h2>${btn('all',targets().length&&targets().length===new Set(roster.filter(t=>!sameDay(t)).map(t=>t.a)).size?tr('clear'):tr('all'),'link')}</div>
+  <div class="list people">${roster.map((t,i)=>btn('to/'+i,`<span class="avatar">${esc(t.name[0])}<i class="${t.online?'live':''}"></i></span><span class="grow"><b>${esc(t.name)}</b><small>${esc(t.user)}</small></span><span class="tick">${sameDay(t)?'✓':selected.includes(key(t))?'✓':''}</span>`,'row '+(selected.includes(key(t))?'selected':''),sameDay(t))).join('')||`<p class="hint">${tr('noPlayers')}</p>`}</div>
+  <div class="flex between"><h2>${tr('folders')}</h2>${btn('new',tr('new'),'link',!io.lead())}</div>
+  <div class="list shelves">${[['',tr('allItems'),all.length],['cars',tr('vehicle'),all.filter(x=>x.car).length],...shelves().map(t=>[t.id,t.name,t.keys.length])].map(([id,n,total])=>btn('folder/'+id,`<span class="folderIcon"></span><span class="grow">${esc(n)}</span><small>${total}</small>`,'row shelf '+(!sourceId&&shelf===id?'active':''))).join('')}</div>
+  ${f?`<div class="flex">${btn('rename',tr('rename'),'link',!io.lead())}${btn('remove',tr('delete'),'link red',!io.lead())}</div>`:`<p class="hint">${tr('folderTip')}</p>`}
+  <label class="lim">${tr('limit')}<input class="wide" id="cap" type="number" min="0" value="${esc(cap)}" placeholder="${tr('unlimited')}"></label>
   </section>
-  <section class="panel library"><div class="flex between"><h2>${esc(f?.name|| (sourceId?'Компендиум':shelf==='cars'?'Транспорт':'Библиотека'))} <em id="count">${candidates().length} / ${pool().length}</em></h2>${btn('layout',tiles?'☰ Список':'▦ Сетка','link')}</div>
+  <section class="panel library"><div class="flex between"><h2>${esc(f?.name|| (sourceId?tr('pack'):shelf==='cars'?tr('vehicle'):tr('library')))} <em id="count">${candidates().length} / ${pool().length}</em></h2>${btn('layout',tiles?tr('list'):tr('grid'),'link')}</div>
   ${packSelect()}
-  <div class="filters ${sourceId||f?'packfilters':''}"><input id="q" placeholder="Поиск…" aria-label="Поиск" value="${esc(q)}"><select aria-label="Выпуск" id="book" ${sourceId||f?'hidden':''}><option value="">Все выпуски</option>${options(books,book)}</select><select aria-label="Тип" id="type"><option value="">Все типы</option>${options(types,type)}</select></div>
-  <div class="list ${tiles?'tiles':''}" id="items">${rows()}</div><div class="actions">${btn('random','↻　Случайный подарок','grow',loading)}${btn('reset','Сбросить')}</div></section>
-  <section class="panel preview"><div class="flex between"><h2>${day?'День '+day:'Посылка'}</h2><small class="ice">NIGHT CITY</small></div>
-  <div id="summary" class="summary">${summary()}</div><label for="note" class="mono">Послание от S.A.N.T.A.</label><textarea maxlength="300" class="wide" id="note">${esc(note)}</textarea>
-  ${btn('send','Отправить подарок'+(targets().length>1?' × '+targets().length:'')+'　→','main wide',busy||!io.lead()||!targets().length||!picked||loading)}<p class="hint status">${!io.lead()?'Отправка доступна активному ведущему.':targets().length?'Получат: '+esc(targets().map(t=>t.name).join(', ')):'Выбери получателей слева'}</p></section></div>${folderDialog()}`;
+  <div class="filters ${sourceId||f?'packfilters':''}"><input id="q" placeholder="${tr('searchHint')}" aria-label="${tr('search')}" value="${esc(q)}"><select aria-label="${tr('issue')}" id="book" ${sourceId||f?'hidden':''}><option value="">${tr('allIssues')}</option>${options(books,book)}</select><select aria-label="${tr('type')}" id="type"><option value="">${tr('allTypes')}</option>${options(types,type)}</select></div>
+  <div class="list ${tiles?'tiles':''}" id="items">${rows()}</div><div class="actions">${btn('random',tr('random'),'grow',loading)}${btn('reset',tr('reset'))}</div></section>
+  <section class="panel preview"><div class="flex between"><h2>${day?tr('day')+day:tr('parcel')}</h2><small class="ice">NIGHT CITY</small></div>
+  <div id="summary" class="summary">${summary()}</div><label for="note" class="mono">${tr('message')}</label><textarea maxlength="300" class="wide" id="note">${esc(note)}</textarea>
+  ${btn('send',tr('send')+(targets().length>1?' × '+targets().length:'')+'　→','main wide',busy||!io.lead()||!targets().length||!picked||loading)}<p class="hint status">${!io.lead()?tr('gmSend'):targets().length?tr('to')+esc(targets().map(t=>t.name).join(', ')):tr('pickPlayers')}</p></section></div>${folderDialog()}`;
  }
  async function saveFolder(){
   const data=structuredClone(shelves()),f=data.find(x=>x.id===shelf);
@@ -168,12 +171,12 @@ export function makeUI(io){
   }else if(modal==='remove')data.splice(data.indexOf(f),1);
   else{
     const name=root.querySelector('#folderName').value.trim();
-    if(!name||data.some(d=>d.name.toLowerCase()===name.toLowerCase()&&(modal!=='rename'||d!==f)))throw Error('Нужно непустое уникальное имя.');
+    if(!name||data.some(d=>d.name.toLowerCase()===name.toLowerCase()&&(modal!=='rename'||d!==f)))throw Error(tr('unique'));
     if(modal==='rename')f.name=name;
     else data.push({id:Date.now().toString(36),name,keys:modal==='newFor'?[picked]:[]});
   }
   await io.saveFolders(data);if(modal==='remove'){shelf='';external=[]}
-  modal='';message='Папки сохранены';refreshSelection();
+  modal='';message=tr('saved');refreshSelection();
  }
  let drag=null,skipClick=false;
  function clearDrag(){
@@ -207,31 +210,31 @@ export function makeUI(io){
   e.preventDefault();e.stopPropagation();skipClick=true;setTimeout(()=>skipClick=false,0);
   const data=structuredClone(shelves()),f=data.find(s=>s.id===target?.dataset.a.slice(7));
   if(!f)return;
-  try{busy=true;if(!f.keys.includes(k)){f.keys.push(k);await io.saveFolders(data)}message='В папке «'+f.name+'» — '+get(k).name}catch(err){message=err.message}finally{busy=false;render()}
+  try{busy=true;if(!f.keys.includes(k)){f.keys.push(k);await io.saveFolders(data)}message=tr('added',{folder:f.name,name:get(k).name})}catch(err){message=err.message}finally{busy=false;render()}
  };
  function log(){
   return io.read().slice().reverse().map(r=>{
    const x=ticketItem(r),known=io.gm||r.state==='done';
-   const control=io.gm?(r.state==='sent'?btn('cancel/'+r.id,'Отозвать','small')+btn('grant/'+r.id,'Выдать','small'):r.state==='issuing'?btn('grant/'+r.id,'Сверить','small'):''):r.state==='sent'||r.state==='issuing'?btn('see/'+r.id,'Посмотреть','small'):'';
-   return `<div class="flex log">${known&&x?pic(x):mark}<div class="grow"><b>${esc(io.name(r))} / ${known?esc(x?.name):'Секретная посылка'}</b><small>${stamp(r)}${r.day?' · День '+r.day:''}</small></div><small class="ice">${states[r.state]}</small>${control}${r.car?btn('garage/'+r.id,'Гараж','small'):''}${r.state==='done'?btn('sheet/'+r.id,'Открыть лист','small'):''}</div>`
-  }).join('')||'<p class="hint">Доставок пока нет.</p>';
+   const control=io.gm?(r.state==='sent'?btn('cancel/'+r.id,tr('recall'),'small')+btn('grant/'+r.id,tr('grant'),'small'):r.state==='issuing'?btn('grant/'+r.id,tr('verify'),'small'):''):r.state==='sent'||r.state==='issuing'?btn('see/'+r.id,tr('view'),'small'):'';
+   return `<div class="flex log">${known&&x?pic(x):mark}<div class="grow"><b>${esc(io.name(r))} / ${known?esc(x?.name):tr('secret')}</b><small>${stamp(r)}${r.day?tr('logDay')+r.day:''}</small></div><small class="ice">${states[r.state]}</small>${control}${r.car?btn('garage/'+r.id,tr('garage'),'small'):''}${r.state==='done'?btn('sheet/'+r.id,tr('sheet'),'small'):''}</div>`
+  }).join('')||`<p class="hint">${tr('emptyLog')}</p>`;
  }
  function receiver(){
-  const r=entry();if(!r||r.state==='revoked')return '<p class="hint">Посылка недоступна.</p>'+btn('journal','Все посылки');
+  const r=entry();if(!r||r.state==='revoked')return `<p class="hint">${tr('unavailable')}</p>`+btn('journal',tr('packages'));
   const x=ticketItem(r),done=tab==='result'&&r.state==='done',waiting=tab==='waiting';
-  if(done)return `${scene('opened',x)}<div class="info"><small class="ice">ДОСТАВЛЕНО　/　${esc(io.name(r))}</small><h1>${esc(x.name)}</h1><p class="cost">${price(x.cost)}　·　${esc(x.stat||types[x.type])}</p><p class="hint">${esc(x.note)}</p><p>${r.car?'Транспорт добавлен в инвентарь и гараж.':'Предмет уже в инвентаре.'}</p><div class="actions">${r.car?btn('garage/'+r.id,'Открыть гараж','main'):''}${btn('sheet/'+r.id,'Открыть лист',r.car?'':'main')}${inbox().length?btn('go','Следующий подарок'):btn('close','Готово')}</div></div>`;
-  return `<h1>${esc(io.name(r))}, тебе посылка!</h1><p class="message">${esc(io.note(r))}</p>${scene(waiting?'wait':'')}<small class="ice">${waiting?'ОТКРЫВАЕМ ЗАМКИ':r.state==='issuing'?'ВЕДУЩЕМУ НУЖНО СВЕРИТЬ ВЫДАЧУ':'ПОСЫЛКА　№ '+esc(r.id.slice(-6))}</small><div class="actions">${btn('unwrap',waiting?'Открываем…':'Открыть подарок','main',waiting||r.state!=='sent')}${btn('journal','Мои посылки')}</div><p class="hint">После вскрытия подарок автоматически попадёт в инвентарь.</p>`;
+  if(done)return `${scene('opened',x)}<div class="info"><small class="ice">${tr('delivered')}${esc(io.name(r))}</small><h1>${esc(x.name)}</h1><p class="cost">${price(x.cost)}　·　${esc(x.stat||types[x.type])}</p><p class="hint">${esc(x.note)}</p><p>${r.car?tr('gotCar'):tr('gotItem')}</p><div class="actions">${r.car?btn('garage/'+r.id,tr('openGarage'),'main'):''}${btn('sheet/'+r.id,tr('sheet'),r.car?'':'main')}${inbox().length?btn('go',tr('next')):btn('close',tr('finish'))}</div></div>`;
+  return `<h1>${tr('address',{name:esc(io.name(r))})}</h1><p class="message">${esc(io.note(r))}</p>${scene(waiting?'wait':'')}<small class="ice">${waiting?tr('unlock'):r.state==='issuing'?tr('review'):tr('number')+esc(r.id.slice(-6))}</small><div class="actions">${btn('unwrap',waiting?tr('opening'):tr('unwrap'),'main',waiting||r.state!=='sent')}${btn('journal',tr('mine'))}</div><p class="hint">${tr('auto')}</p>`;
  }
  function render(){
   if(!tab)return;
   if(tab==='toast'){toast();return}
   const saved=['#items','.shelves','.people'].map(sel=>[sel,root.querySelector(sel)?.scrollTop]);
   const desk=io.gm,win=root.querySelector('.win')?.scrollTop||0;
-  const nav=desk?`<nav class="tabs">${btn('compose','Доставка',tab==='compose'?'on':'')}${btn('calendar','12 дней',tab==='calendar'?'on':'')}${btn('journal','Журнал',tab==='journal'?'on':'')}</nav>`:'';
+  const nav=desk?`<nav class="tabs">${btn('compose',tr('delivery'),tab==='compose'?'on':'')}${btn('calendar',tr('calendar'),tab==='calendar'?'on':'')}${btn('journal',tr('journal'),tab==='journal'?'on':'')}</nav>`:'';
   let body='';
   if(tab==='compose')body+=compose();
-  else if(tab==='calendar')body+='<p>Выбери день для ручной выдачи. Одному персонажу полагается один подарок в ячейке.</p><div class="calendar">'+Array.from({length:12},(_,i)=>{const n=io.read().filter(r=>r.day===i+1&&r.state!=='revoked').length;return btn('day/'+(i+1),String(i+1).padStart(2,'0')+'<small>'+(n?'Выдано · '+n:'Выбрать')+'</small>',n?'ice':'')}).join('')+'</div>';
-  else if(tab==='journal')body+=(desk?'':'<h1>Мои посылки</h1>')+log();
+  else if(tab==='calendar')body+=`<p>${tr('dayTip')}</p><div class="calendar">`+Array.from({length:12},(_,i)=>{const n=io.read().filter(r=>r.day===i+1&&r.state!=='revoked').length;return btn('day/'+(i+1),String(i+1).padStart(2,'0')+'<small>'+(n?tr('issued')+n:tr('select'))+'</small>',n?'ice':'')}).join('')+'</div>';
+  else if(tab==='journal')body+=(desk?'':`<h1>${tr('mine')}</h1>`)+log();
   else body+=receiver();
   root.innerHTML=`<div class="back ${still?'still':''}"><section role="dialog" aria-label="S.A.N.T.A." class="win ${desk?'':'player'}">${header(nav)}${body}<p aria-live="polite" class="ice foot">${esc(message)}</p></section></div>`;
   mountParcel();
@@ -284,7 +287,7 @@ export function makeUI(io){
   if(busy||skipClick)return;
   message='';audio(volume/100);
   try{
-   if(a==='sound'){volume=volume?0:55;audio(volume/100);await io.setSetting('volume',volume);sound('incoming');b.innerText=volume?'Звук вкл.':'Без звука';return}
+   if(a==='sound'){volume=volume?0:55;audio(volume/100);await io.setSetting('volume',volume);sound('incoming');b.innerText=volume?tr('sound'):tr('muted');return}
    if(a==='layout')tiles=!tiles;
    if(a==='folder'){await browse('',v);return}
    if(a==='reloadPack'){await browse(sourceId,shelf,false);return}
@@ -301,21 +304,21 @@ export function makeUI(io){
    if(a==='pick'&&!loading)picked=v;
    if(a==='day'){day=Number(v);selected=[];tab='compose'}
    if(a==='reset'){cap='';await browse(sourceId,shelf);return}
-   if(a==='random'){const pool=candidates().filter(x=>x.pool);if(!pool.length)throw Error('Нет подходящих подарков.');picked=pool[Math.floor(Math.random()*pool.length)].key;sound('incoming')}
+   if(a==='random'){const pool=candidates().filter(x=>x.pool);if(!pool.length)throw Error(tr('noGift'));picked=pool[Math.floor(Math.random()*pool.length)].key;sound('incoming')}
    if(a==='send'&&!loading&&picked){
-    busy=true;b.disabled=true;b.innerText='Отправляем…';
+    busy=true;b.disabled=true;b.innerText=tr('sending');
     const sent=await io.send(targets(),picked,note,day);
-    message='Отправлено посылок: '+sent.length;selected=[];sound('incoming');
+    message=tr('count')+sent.length;selected=[];sound('incoming');
    }
    if(a==='cancel'||a==='grant'){
-    if(!confirm(a==='cancel'?'Отозвать посылку?':'Сверить инвентарь и выдать подарок сейчас, если отметка не найдена? При сбое сначала убедись, что предмет ещё не потрачен.'))return;
+    if(!confirm(a==='cancel'?tr('confirmRecall'):tr('confirmGrant')))return;
     busy=true;b.disabled=true;
     if(a==='cancel')await io.revoke(v);else await io.claim(v);
    }
    if(a==='unwrap'&&tab==='sealed'){
-    if(!io.canClaim())throw Error('Ведущий не в сети. Посылка сохранена.');
+    if(!io.canClaim())throw Error(tr('offline'));
     const id=focus;started=Date.now();tab='waiting';render();sound('start');
-    timeout=setTimeout(()=>{if(tab==='waiting'&&focus===id){tab='sealed';message='Подтверждение задержалось. Проверь журнал или свяжись с ведущим.';render()}},12000);
+    timeout=setTimeout(()=>{if(tab==='waiting'&&focus===id){tab='sealed';message=tr('timeout');render()}},12000);
     await io.claim(id);return;
    }
   }catch(e){message=e.message||String(e);if(tab==='waiting'){timers();tab='sealed'}}

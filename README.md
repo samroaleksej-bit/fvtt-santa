@@ -6,6 +6,14 @@
 
 [Смотреть проморолик · 24 секунды](https://github.com/samroaleksej-bit/fvtt-santa/releases/download/v0.5.0/SANTA-0.5.0.mp4) · [Релиз и архивы](https://github.com/samroaleksej-bit/fvtt-santa/releases/latest)
 
+## Quick start · English
+
+[Watch the English trailer](https://github.com/samroaleksej-bit/fvtt-santa/releases/download/v0.5.0/SANTA-0.5.0-EN.mp4) · [Get the latest release](https://github.com/samroaleksej-bit/fvtt-santa/releases/latest)
+
+Paste the manifest URL for your Foundry version below into **Add-on Modules → Install Module**. Enable S.A.N.T.A. in your Cyberpunk RED world. Type `/santa` or click the gift in the token controls. The GM selects a character and an item, then clicks **Send gift**. Players click **Open gift** to receive it in their inventory.
+
+Each client follows its Foundry language. Russian and English are included, with English as the fallback. Reload after changing languages. The default greeting is localized for the recipient. Custom messages, folder names and third-party compendium content stay as written.
+
 ## Установка
 
 В Foundry открой **Дополнительные модули → Установить модуль**. Скопируй подходящий адрес в поле **Manifest URL**. Включи S.A.N.T.A. в мире с системой `cyberpunk-red-core`. Ведущий открывает пульт командой `/santa` в чате или кнопкой подарка на панели токенов.
@@ -16,7 +24,7 @@
 | V13 | `https://github.com/samroaleksej-bit/fvtt-santa/releases/latest/download/module-v13.json` |
 | V14 | `https://github.com/samroaleksej-bit/fvtt-santa/releases/latest/download/module-v14.json` |
 
-Rideable устанавливается отдельно и нужен только для посадки пассажиров. Звуки и 3D-рендер входят в модуль. Интерфейс на русском языке.
+Rideable устанавливается отдельно и нужен только для посадки пассажиров. Звуки и 3D-рендер входят в модуль. Язык выбирается по настройкам Foundry каждого участника. Для русского интерфейса используется русский, для остальных языков — английский. После смены языка перезагрузи клиент. Собственные названия папок, записки и содержимое сторонних компендиумов сохраняются без перевода.
 
 ### Установка вручную
 

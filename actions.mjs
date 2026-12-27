@@ -1,9 +1,10 @@
+import {tr} from './i18n.mjs';
 // ND Core v0.1.3 — special rules are scoped to the new S.A.N.T.A. items.
 const key=i=>i?.flags?.santa?.key;
 const wrapped=new WeakSet(),rollWrapped=new WeakSet();
 const modes={
- aero:[['Земля',20,'100 MPH / 161 KPH'],['Воздух',40,'200 MPH / 322 KPH']],
- moray:[['Поверхность',20,'60 MPH / 97 KPH'],['Погружение',20,'60 MPH / 97 KPH']]
+ aero:[['land',20,'100 MPH / 161 KPH'],['air',40,'200 MPH / 322 KPH']],
+ moray:[['surface',20,'60 MPH / 97 KPH'],['dive',20,'60 MPH / 97 KPH']]
 };
 export function dv(distance){
  if(!Number.isFinite(distance)||distance<0)return null;
@@ -52,23 +53,23 @@ async function control(doc,btn){
  if(!doc.isOwner||!doc.actor)return;
  const k=key(doc),f=doc.flags.santa;
  if(k==='etack'){
-  if(doc.system.magazine.value<3&&!f.burst)return ui.notifications.warn('Нужно хотя бы 3 патрона.');
+  if(doc.system.magazine.value<3&&!f.burst)return ui.notifications.warn(tr('needAmmo'));
   await doc.setFlag('santa','burst',!f.burst);
  }else if(modes[k]){
   const i=f.alt?0:1,[label,m,km]=modes[k][i];
   await doc.update({'system.speedCombat':m,'system.speedNarrative':km,'flags.santa.alt':!!i});
-  ui.notifications.info(label);
+  ui.notifications.info(tr(label));
  }else if(k==='fisher'){
   const n=Number(btn.dataset.pins);
   if(!n)return doc.update({'system.magazine.value':4});
-  await new Roll(n===2?'2d6':'3d6').toMessage({speaker:ChatMessage.getSpeaker({actor:doc.actor}),flavor:'Fisher Kitty · разряд прямо по HP'});
+  await new Roll(n===2?'2d6':'3d6').toMessage({speaker:ChatMessage.getSpeaker({actor:doc.actor}),flags:{santa:{shock:true}},flavor:tr('shock')});
  }else if(k==='nat'){
   const n=btn.parentNode.querySelector('input[data-range]').value;
   const target=n===''?null:dv(Number(n));
-  btn.innerText=target?'DV '+target:'Вне шкалы';
+  btn.innerText=target?'DV '+target:tr('range');
  }else if(k==='titan'){
   const n=Number(btn.parentNode.querySelector('input[data-range]').value);
-  btn.innerText=n>=1&&Number.isInteger(n)?'+'+(n<5?100:n<9?180:n<13?250:380)+' SDP':'Укажи комнаты';
+  btn.innerText=n>=1&&Number.isInteger(n)?'+'+(n<5?100:n<9?180:n<13?250:380)+' SDP':tr('enterRooms');
  }
 }
 export function toolbar(app){
@@ -86,12 +87,12 @@ export function toolbar(app){
   b.onclick=async ev=>{ev.preventDefault();ev.stopPropagation();b.disabled=true;try{await control(doc,b)}catch(e){ui.notifications.error(e.message)}finally{b.disabled=false}};
   bar.append(b);
  };
- if(k==='etack')add(doc.flags.santa.burst?'Очередь ×3 → одиночный':'Одиночный → очередь ×3');
- if(modes[k])add('Переключить → '+modes[k][doc.flags.santa.alt?0:1][0]);
- if(k==='fisher'){add('Вернуть гарпуны');add('Разряд ×2',2);add('Разряд ×3+',3)}
+ if(k==='etack')add(doc.flags.santa.burst?tr('single'):tr('burst'));
+ if(modes[k])add(tr('switch')+tr(modes[k][doc.flags.santa.alt?0:1][0]));
+ if(k==='fisher'){add(tr('retrieve'));add(tr('two'),2);add(tr('three'),3)}
  if(['nat','titan'].includes(k)){
-  const input=document.createElement('input');input.type='number';input.min=k==='nat'?0:1;input.dataset.range='1';input.placeholder=k==='nat'?'Метры':'Комнаты';input.style.cssText='width:120px;background:white;color:black';bar.append(input);
-  add(k==='nat'?'Узнать DV':'Бонус SDP');
+  const input=document.createElement('input');input.type='number';input.min=k==='nat'?0:1;input.dataset.range='1';input.placeholder=k==='nat'?tr('meters'):tr('rooms');input.style.cssText='width:120px;background:white;color:black';bar.append(input);
+  add(k==='nat'?tr('dv'):tr('sdp'));
  }
  host.prepend(bar);
 }

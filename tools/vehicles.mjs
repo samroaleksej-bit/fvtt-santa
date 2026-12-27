@@ -16,7 +16,7 @@ export function folders(kind,path,write){
  const keys=kind==='Item'?types:surfaces;
  return Object.fromEntries(Object.entries(keys).map(([key,name],i)=>{
   const _id=id(kind+'/'+key);
-  write(path+'/folder-'+key+'.json',{_id,_key:'!folders!'+_id,name,type:kind,folder:null,sorting:'a',sort:i*1000,flags:{},color:['#d0443d','#008879','#386fb5','#b47b39'][i%4]});
+  write(path+'/folder-'+key+'.json',{_id,_key:'!folders!'+_id,name,type:kind,folder:null,sorting:'a',sort:i*1000,flags:{santa:{label:kind==='Item'?key:({land:'groundCars',air:'airCars',sea:'seaCars'})[key]}},color:['#d0443d','#008879','#386fb5','#b47b39'][i%4]});
   return [key,_id];
  }));
 }
