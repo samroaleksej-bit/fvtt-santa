@@ -1,0 +1,58 @@
+{
+  "_id": "6a315ae4ce983506",
+  "name": "Húsafell Hydraulic Underjack",
+  "type": "gear",
+  "img": "modules/santa/icons/body.svg",
+  "system": {
+    "amount": 1,
+    "brand": "",
+    "concealable": {
+      "concealable": false,
+      "isConcealed": false
+    },
+    "description": {
+      "value": "<p>BODY +2 до 10 без изменения здоровья и спасброска смерти.</p><p>12 Days of Cutiemas · p. 7</p>"
+    },
+    "equipped": "owned",
+    "favorite": false,
+    "installedItems": {
+      "allowed": false,
+      "allowedTypes": [
+        "itemUpgrade"
+      ],
+      "list": [],
+      "slots": 0,
+      "usedSlots": 0
+    },
+    "isElectronic": false,
+    "price": {
+      "market": 1000
+    },
+    "providesHardening": false,
+    "revealed": true,
+    "source": {
+      "book": "12Cute",
+      "page": 7
+    },
+    "usage": "equipped"
+  },
+  "effects": [],
+  "flags": {
+    "santa": {
+      "key": "body",
+      "book": "Cutiemas",
+      "pool": true,
+      "note": "BODY +2 до 10 без изменения здоровья и спасброска смерти."
+    }
+  },
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "cyberpunk-red-core",
+    "systemVersion": "v0.1.3"
+  }
+}

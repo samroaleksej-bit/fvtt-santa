@@ -1,0 +1,59 @@
+{
+  "_id": "d90daa515cd9ad7f",
+  "name": "TetraCorp America Luxus 15",
+  "type": "vehicle",
+  "img": "modules/santa/icons/lux.svg",
+  "system": {
+    "brand": "",
+    "concealable": {
+      "concealable": false,
+      "isConcealed": false
+    },
+    "description": {
+      "value": "<p>Лимузин на восемь мест · SP 13.</p><p>12 Days of Vehiclemas · p. 5</p>"
+    },
+    "favorite": false,
+    "installedItems": {
+      "allowed": true,
+      "allowedTypes": [
+        "itemUpgrade"
+      ],
+      "list": [],
+      "slots": 3,
+      "usedSlots": 0
+    },
+    "price": {
+      "market": 45000
+    },
+    "sdp": 50,
+    "seats": 8,
+    "source": {
+      "book": "12V",
+      "page": 5
+    },
+    "speedCombat": 20,
+    "speedNarrative": "100 MPH / 161 KPH"
+  },
+  "effects": [],
+  "flags": {
+    "santa": {
+      "key": "lux",
+      "book": "Vehiclemas",
+      "pool": true,
+      "note": "Лимузин на восемь мест · SP 13.",
+      "sp": 13,
+      "moto": 6,
+      "terrain": "land"
+    }
+  },
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "cyberpunk-red-core",
+    "systemVersion": "v0.1.3"
+  }
+}

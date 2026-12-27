@@ -1,0 +1,83 @@
+{
+  "_id": "4f9710fc01f941f3",
+  "name": "Hello Cutie Gun-Gun Friend-Friend",
+  "type": "weapon",
+  "img": "modules/santa/icons/friend.svg",
+  "system": {
+    "ammoVariety": [
+      "rifle"
+    ],
+    "attackmod": 0,
+    "brand": "",
+    "canIgnoreArmor": false,
+    "concealable": {
+      "concealable": false,
+      "isConcealed": false
+    },
+    "critFailEffect": "jammed",
+    "damage": "5d6",
+    "description": {
+      "value": "<p>Винтовка с отсеком для выдвижного оружия.</p><p>12 Days of Cutiemas · p. 4</p>"
+    },
+    "dvTable": "DV Assault Rifle",
+    "equipped": "owned",
+    "favorite": false,
+    "fireModes": {
+      "autoFire": 4,
+      "suppressiveFire": true
+    },
+    "handsReq": 2,
+    "ignoreArmorPercent": 0,
+    "ignoreBelowSP": 0,
+    "installedItems": {
+      "allowed": true,
+      "allowedTypes": [
+        "ammo",
+        "itemUpgrade"
+      ],
+      "list": [],
+      "slots": 2,
+      "usedSlots": 0
+    },
+    "isRanged": true,
+    "magazine": {
+      "ammoData": null,
+      "max": 25,
+      "value": 0
+    },
+    "price": {
+      "market": 1000
+    },
+    "quality": "excellent",
+    "revealed": true,
+    "rof": 1,
+    "source": {
+      "book": "12Cute",
+      "page": 4
+    },
+    "unarmedAutomaticCalculation": true,
+    "usage": "equipped",
+    "usesType": "magazine",
+    "weaponSkill": "Shoulder Arms",
+    "weaponType": "assaultRifle"
+  },
+  "effects": [],
+  "flags": {
+    "santa": {
+      "key": "friend",
+      "book": "Cutiemas",
+      "pool": true,
+      "note": "Винтовка с отсеком для выдвижного оружия."
+    }
+  },
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "cyberpunk-red-core",
+    "systemVersion": "v0.1.3"
+  }
+}

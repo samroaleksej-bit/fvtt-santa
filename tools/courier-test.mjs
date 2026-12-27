@@ -1,0 +1,31 @@
+import {courier,sceneTool} from '../delivery.mjs';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+const doc=JSON.parse(fs.readFileSync('items/spine.json','utf8'));
+let db=[],owner=true,leader=true,id=0,fail=false,calls=0,sourceOK=true;
+const items=new Map();items.find=f=>[...items.values()].find(f);
+const actor={items,async createEmbeddedDocuments(kind,[data],opts){
+ calls++;assert.equal(kind,'Item');assert(opts.keepId&&opts.CPRsplitStack);
+ assert.equal(data.system.isFoundational,false);assert.equal(data.effects.length,1);
+ assert(!items.has(data._id));if(fail)throw Error('Lost response');
+ const i={...data,id:data._id};items.set(i.id,i);return [i];
+}};
+const env={read:()=>db,write:async rows=>{db=rows},lead:()=>leader,actorFor:a=>a==='one'?actor:null,canReceive:(a,u)=>owner&&u==='user',source:()=>sourceOK?{documentName:'Item',toObject:()=>structuredClone(doc),uuid:'Compendium.santa.gifts.Item.'+doc._id}:null,randomID:()=>String(++id).padStart(16,'0'),notify:()=>String(id)};
+const service=courier(env),target={a:'one',u:'user'},send=(d=0)=>service.send([target],'spine','',d);
+await assert.rejects(service.send([target,target],'spine',''));
+leader=false;await assert.rejects(send());leader=true;
+sourceOK=false;await assert.rejects(send());sourceOK=true;
+const [a]=await send(1);await assert.rejects(send(1));
+await assert.rejects(service.claim(a.id,'fake'));
+owner=false;await assert.rejects(service.claim(a.id,'user'));owner=true;
+await Promise.all(Array.from({length:10},()=>service.claim(a.id,'user')));
+assert.equal(items.size,1);assert.equal(calls,1);assert.equal(db[0].state,'done');
+items.clear();await courier(env).claim(a.id,'user');assert.equal(calls,1);
+const [b]=await send();await service.revoke(b.id);await assert.rejects(service.claim(b.id,'user'));
+const [c]=await send();fail=true;await assert.rejects(service.claim(c.id,'user'));fail=false;
+await assert.rejects(service.claim(c.id,'user'));assert.equal(db.at(-1).state,'issuing');
+await service.claim(c.id,'gm',true);assert.equal(db.at(-1).state,'done');assert.equal(calls,3);
+db.at(-1).state='issuing';await courier(env).claim(c.id,'user');assert.equal(calls,3);
+const ctl=[{name:'token',tools:[]}];let opened=0;sceneTool(ctl,()=>opened++);ctl[0].tools[0].onClick();
+const newer={tokens:{tools:{}}};sceneTool(newer,()=>opened++);newer.tokens.tools.santa.onChange();assert.equal(opened,2);
+console.log('Delivery, rights, source failure, 10 retries, spent item, interruption, reconciliation, day, controls OK')

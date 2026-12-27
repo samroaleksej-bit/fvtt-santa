@@ -1,0 +1,73 @@
+{
+  "_id": "bc2bdf50cd312dc7",
+  "name": "Light Metalgear (Head)",
+  "type": "armor",
+  "img": "modules/santa/icons/lightHead.svg",
+  "system": {
+    "bodyLocation": {
+      "ablation": 0,
+      "sp": 0
+    },
+    "brand": "",
+    "concealable": {
+      "concealable": false,
+      "isConcealed": false
+    },
+    "description": {
+      "value": "<p>Шлем · SP 16, штраф 3.</p><p>12 Days of REDmas · p. 3</p>"
+    },
+    "equipped": "owned",
+    "favorite": false,
+    "headLocation": {
+      "ablation": 0,
+      "sp": 16
+    },
+    "installedItems": {
+      "allowed": true,
+      "allowedTypes": [
+        "itemUpgrade"
+      ],
+      "list": [],
+      "slots": 3,
+      "usedSlots": 0
+    },
+    "isBodyLocation": false,
+    "isElectronic": false,
+    "isHeadLocation": true,
+    "isShield": false,
+    "penalty": 3,
+    "price": {
+      "market": 1000
+    },
+    "providesHardening": false,
+    "revealed": true,
+    "shieldHitPoints": {
+      "max": 0,
+      "value": 0
+    },
+    "source": {
+      "book": "12RED",
+      "page": 3
+    },
+    "usage": "equipped"
+  },
+  "effects": [],
+  "flags": {
+    "santa": {
+      "key": "lightHead",
+      "book": "REDmas",
+      "pool": true,
+      "note": "Шлем · SP 16, штраф 3."
+    }
+  },
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "cyberpunk-red-core",
+    "systemVersion": "v0.1.3"
+  }
+}

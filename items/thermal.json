@@ -1,0 +1,78 @@
+{
+  "_id": "898ae5c8687cb808",
+  "name": "Centurion Essentials Thermal Dagger",
+  "type": "weapon",
+  "img": "modules/santa/icons/thermal.svg",
+  "system": {
+    "ammoVariety": [],
+    "attackmod": 0,
+    "brand": "",
+    "canIgnoreArmor": true,
+    "concealable": {
+      "concealable": true,
+      "isConcealed": false
+    },
+    "critFailEffect": "jammed",
+    "damage": "2d6",
+    "description": {
+      "value": "<p>При попадании цель сильно загорается.</p><p>12 Days of REDmas · p. 2</p>"
+    },
+    "dvTable": "",
+    "equipped": "owned",
+    "favorite": false,
+    "fireModes": {
+      "autoFire": 0,
+      "suppressiveFire": false
+    },
+    "handsReq": 1,
+    "ignoreArmorPercent": 50,
+    "ignoreBelowSP": 0,
+    "installedItems": {
+      "allowed": false,
+      "allowedTypes": [],
+      "list": [],
+      "slots": 0,
+      "usedSlots": 0
+    },
+    "isRanged": false,
+    "magazine": {
+      "ammoData": null,
+      "max": 0,
+      "value": 0
+    },
+    "price": {
+      "market": 1000
+    },
+    "quality": "excellent",
+    "revealed": true,
+    "rof": 2,
+    "source": {
+      "book": "12RED",
+      "page": 2
+    },
+    "unarmedAutomaticCalculation": true,
+    "usage": "equipped",
+    "usesType": "magazine",
+    "weaponSkill": "Melee Weapon",
+    "weaponType": "medMelee"
+  },
+  "effects": [],
+  "flags": {
+    "santa": {
+      "key": "thermal",
+      "book": "REDmas",
+      "pool": true,
+      "note": "При попадании цель сильно загорается."
+    }
+  },
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "cyberpunk-red-core",
+    "systemVersion": "v0.1.3"
+  }
+}

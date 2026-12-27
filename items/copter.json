@@ -1,0 +1,59 @@
+{
+  "_id": "91627ef251916c70",
+  "name": "Militech F-152 Autocopter",
+  "type": "vehicle",
+  "img": "modules/santa/icons/copter.svg",
+  "system": {
+    "brand": "",
+    "concealable": {
+      "concealable": false,
+      "isConcealed": false
+    },
+    "description": {
+      "value": "<p>Лёгкий винтокрыл с открытой кабиной · SP 0.</p><p>12 Days of Vehiclemas · p. 10</p>"
+    },
+    "favorite": false,
+    "installedItems": {
+      "allowed": true,
+      "allowedTypes": [
+        "itemUpgrade"
+      ],
+      "list": [],
+      "slots": 3,
+      "usedSlots": 0
+    },
+    "price": {
+      "market": 31000
+    },
+    "sdp": 35,
+    "seats": 1,
+    "source": {
+      "book": "12V",
+      "page": 10
+    },
+    "speedCombat": 40,
+    "speedNarrative": "200 MPH / 322 KPH"
+  },
+  "effects": [],
+  "flags": {
+    "santa": {
+      "key": "copter",
+      "book": "Vehiclemas",
+      "pool": true,
+      "note": "Лёгкий винтокрыл с открытой кабиной · SP 0.",
+      "sp": 0,
+      "moto": 4,
+      "terrain": "air"
+    }
+  },
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "cyberpunk-red-core",
+    "systemVersion": "v0.1.3"
+  }
+}

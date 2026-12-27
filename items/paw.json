@@ -1,0 +1,88 @@
+{
+  "_id": "03625099d86dfb9c",
+  "name": "Hello Cutie Mono-Paw",
+  "type": "cyberware",
+  "img": "modules/santa/icons/paw.svg",
+  "system": {
+    "ammoVariety": [],
+    "attackmod": 1,
+    "brand": "",
+    "canIgnoreArmor": true,
+    "concealable": {
+      "concealable": true,
+      "isConcealed": false
+    },
+    "core": false,
+    "damage": "1d6",
+    "description": {
+      "value": "<p>Скрытые когти. Игнорируют броню ниже 11 SP.</p><p>12 Days of Cutiemas · p. 6</p>"
+    },
+    "dvTable": "",
+    "favorite": false,
+    "fireModes": {
+      "autoFire": 0,
+      "suppressiveFire": false
+    },
+    "humanityLoss": {
+      "roll": "2d6",
+      "static": 7
+    },
+    "ignoreArmorPercent": 50,
+    "installLocation": "clinic",
+    "installedItems": {
+      "allowed": false,
+      "allowedTypes": [
+        "itemUpgrade"
+      ],
+      "list": [],
+      "slots": 3,
+      "usedSlots": 0
+    },
+    "isElectronic": true,
+    "isFoundational": false,
+    "isRanged": false,
+    "isWeapon": true,
+    "magazine": {
+      "ammoData": null,
+      "max": 0,
+      "value": 0
+    },
+    "price": {
+      "market": 500
+    },
+    "providesHardening": false,
+    "revealed": true,
+    "rof": 2,
+    "size": 1,
+    "source": {
+      "book": "12Cute",
+      "page": 6
+    },
+    "type": "cyberArm",
+    "unarmedAutomaticCalculation": true,
+    "usage": "toggled",
+    "usesType": "magazine",
+    "weaponSkill": "Melee Weapon",
+    "weaponType": "medMelee",
+    "ignoreBelowSP": 11
+  },
+  "effects": [],
+  "flags": {
+    "santa": {
+      "key": "paw",
+      "book": "Cutiemas",
+      "pool": true,
+      "note": "Скрытые когти. Игнорируют броню ниже 11 SP."
+    }
+  },
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "cyberpunk-red-core",
+    "systemVersion": "v0.1.3"
+  }
+}

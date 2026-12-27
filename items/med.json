@@ -1,0 +1,59 @@
+{
+  "_id": "b546aa24d9448012",
+  "name": "New American Motors Ambunaught m2",
+  "type": "vehicle",
+  "img": "modules/santa/icons/med.svg",
+  "system": {
+    "brand": "",
+    "concealable": {
+      "concealable": false,
+      "isConcealed": false
+    },
+    "description": {
+      "value": "<p>Мобильная скорая помощь · SP 13.</p><p>12 Days of Vehiclemas · p. 4</p>"
+    },
+    "favorite": false,
+    "installedItems": {
+      "allowed": true,
+      "allowedTypes": [
+        "itemUpgrade"
+      ],
+      "list": [],
+      "slots": 3,
+      "usedSlots": 0
+    },
+    "price": {
+      "market": 56000
+    },
+    "sdp": 70,
+    "seats": 2,
+    "source": {
+      "book": "12V",
+      "page": 4
+    },
+    "speedCombat": 20,
+    "speedNarrative": "100 MPH / 161 KPH"
+  },
+  "effects": [],
+  "flags": {
+    "santa": {
+      "key": "med",
+      "book": "Vehiclemas",
+      "pool": true,
+      "note": "Мобильная скорая помощь · SP 13.",
+      "sp": 13,
+      "moto": 7,
+      "terrain": "land"
+    }
+  },
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "cyberpunk-red-core",
+    "systemVersion": "v0.1.3"
+  }
+}

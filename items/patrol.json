@@ -1,0 +1,59 @@
+{
+  "_id": "57bfd48ecaf057c2",
+  "name": "Thelas Tríaina Patrol Boat",
+  "type": "vehicle",
+  "img": "modules/santa/icons/patrol.svg",
+  "system": {
+    "brand": "",
+    "concealable": {
+      "concealable": false,
+      "isConcealed": false
+    },
+    "description": {
+      "value": "<p>Патрульный катер · SP 13.</p><p>12 Days of Vehiclemas · p. 14</p>"
+    },
+    "favorite": false,
+    "installedItems": {
+      "allowed": true,
+      "allowedTypes": [
+        "itemUpgrade"
+      ],
+      "list": [],
+      "slots": 3,
+      "usedSlots": 0
+    },
+    "price": {
+      "market": 42000
+    },
+    "sdp": 50,
+    "seats": 6,
+    "source": {
+      "book": "12V",
+      "page": 14
+    },
+    "speedCombat": 20,
+    "speedNarrative": "60 MPH / 97 KPH"
+  },
+  "effects": [],
+  "flags": {
+    "santa": {
+      "key": "patrol",
+      "book": "Vehiclemas",
+      "pool": true,
+      "note": "Патрульный катер · SP 13.",
+      "sp": 13,
+      "moto": 6,
+      "terrain": "sea"
+    }
+  },
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "cyberpunk-red-core",
+    "systemVersion": "v0.1.3"
+  }
+}

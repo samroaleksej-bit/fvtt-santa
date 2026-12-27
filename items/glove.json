@@ -1,0 +1,58 @@
+{
+  "_id": "6a93513052c0d953",
+  "name": "CyberDude Smart Glove",
+  "type": "gear",
+  "img": "modules/santa/icons/glove.svg",
+  "system": {
+    "amount": 1,
+    "brand": "",
+    "concealable": {
+      "concealable": false,
+      "isConcealed": false
+    },
+    "description": {
+      "value": "<p>Перчатка со встроенным интерфейсом оружия.</p><p>12 Days of REDmas · p. 3</p>"
+    },
+    "equipped": "owned",
+    "favorite": false,
+    "installedItems": {
+      "allowed": true,
+      "allowedTypes": [
+        "cyberware"
+      ],
+      "list": [],
+      "slots": 2,
+      "usedSlots": 0
+    },
+    "isElectronic": true,
+    "price": {
+      "market": 750
+    },
+    "providesHardening": false,
+    "revealed": true,
+    "source": {
+      "book": "12RED",
+      "page": 3
+    },
+    "usage": "equipped"
+  },
+  "effects": [],
+  "flags": {
+    "santa": {
+      "key": "glove",
+      "book": "REDmas",
+      "pool": true,
+      "note": "Перчатка со встроенным интерфейсом оружия."
+    }
+  },
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "cyberpunk-red-core",
+    "systemVersion": "v0.1.3"
+  }
+}

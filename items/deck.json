@@ -1,0 +1,58 @@
+{
+  "_id": "3fca831a11a6e720",
+  "name": "Zetatech CyberConductor",
+  "type": "gear",
+  "img": "modules/santa/icons/deck.svg",
+  "system": {
+    "amount": 1,
+    "brand": "",
+    "concealable": {
+      "concealable": false,
+      "isConcealed": false
+    },
+    "description": {
+      "value": "<p>Коммутатор для трёх дек.</p><p>12 Days of REDmas · p. 5</p>"
+    },
+    "equipped": "owned",
+    "favorite": false,
+    "installedItems": {
+      "allowed": true,
+      "allowedTypes": [
+        "cyberdeck"
+      ],
+      "list": [],
+      "slots": 3,
+      "usedSlots": 0
+    },
+    "isElectronic": true,
+    "price": {
+      "market": 1000
+    },
+    "providesHardening": false,
+    "revealed": true,
+    "source": {
+      "book": "12RED",
+      "page": 5
+    },
+    "usage": "equipped"
+  },
+  "effects": [],
+  "flags": {
+    "santa": {
+      "key": "deck",
+      "book": "REDmas",
+      "pool": true,
+      "note": "Коммутатор для трёх дек."
+    }
+  },
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "cyberpunk-red-core",
+    "systemVersion": "v0.1.3"
+  }
+}

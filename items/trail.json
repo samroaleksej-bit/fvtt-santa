@@ -1,0 +1,59 @@
+{
+  "_id": "067b51b08be53d1b",
+  "name": "Zonda R400 Trail",
+  "type": "vehicle",
+  "img": "modules/santa/icons/trail.svg",
+  "system": {
+    "brand": "",
+    "concealable": {
+      "concealable": false,
+      "isConcealed": false
+    },
+    "description": {
+      "value": "<p>Одноместный байк · SP 0.</p><p>12 Days of Vehiclemas · p. 6</p>"
+    },
+    "favorite": false,
+    "installedItems": {
+      "allowed": true,
+      "allowedTypes": [
+        "itemUpgrade"
+      ],
+      "list": [],
+      "slots": 3,
+      "usedSlots": 0
+    },
+    "price": {
+      "market": 850
+    },
+    "sdp": 16,
+    "seats": 1,
+    "source": {
+      "book": "12V",
+      "page": 6
+    },
+    "speedCombat": 10,
+    "speedNarrative": "30 MPH / 48 KPH"
+  },
+  "effects": [],
+  "flags": {
+    "santa": {
+      "key": "trail",
+      "book": "Vehiclemas",
+      "pool": true,
+      "note": "Одноместный байк · SP 0.",
+      "sp": 0,
+      "moto": 1,
+      "terrain": "land"
+    }
+  },
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "cyberpunk-red-core",
+    "systemVersion": "v0.1.3"
+  }
+}

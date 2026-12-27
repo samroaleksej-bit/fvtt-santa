@@ -1,0 +1,59 @@
+{
+  "_id": "991653ffd108ec73",
+  "name": "Dayton Sky Queen",
+  "type": "vehicle",
+  "img": "modules/santa/icons/queen.svg",
+  "system": {
+    "brand": "",
+    "concealable": {
+      "concealable": false,
+      "isConcealed": false
+    },
+    "description": {
+      "value": "<p>Воздушный отель. Характеристики на стр. 9 · SP 13.</p><p>12 Days of Vehiclemas · p. 8</p>"
+    },
+    "favorite": false,
+    "installedItems": {
+      "allowed": true,
+      "allowedTypes": [
+        "itemUpgrade"
+      ],
+      "list": [],
+      "slots": 3,
+      "usedSlots": 0
+    },
+    "price": {
+      "market": 4961000
+    },
+    "sdp": 500,
+    "seats": 216,
+    "source": {
+      "book": "12V",
+      "page": 8
+    },
+    "speedCombat": 20,
+    "speedNarrative": "100 MPH / 161 KPH"
+  },
+  "effects": [],
+  "flags": {
+    "santa": {
+      "key": "queen",
+      "book": "Vehiclemas",
+      "pool": true,
+      "note": "Воздушный отель. Характеристики на стр. 9 · SP 13.",
+      "sp": 13,
+      "moto": null,
+      "terrain": "air"
+    }
+  },
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "cyberpunk-red-core",
+    "systemVersion": "v0.1.3"
+  }
+}

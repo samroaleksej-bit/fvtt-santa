@@ -1,0 +1,59 @@
+{
+  "_id": "6607a99d0f20be15",
+  "name": "Zetatech Moray",
+  "type": "vehicle",
+  "img": "modules/santa/icons/moray.svg",
+  "system": {
+    "brand": "",
+    "concealable": {
+      "concealable": false,
+      "isConcealed": false
+    },
+    "description": {
+      "value": "<p>Погружаемый катер · SP 0.</p><p>12 Days of Vehiclemas · p. 15</p>"
+    },
+    "favorite": false,
+    "installedItems": {
+      "allowed": true,
+      "allowedTypes": [
+        "itemUpgrade"
+      ],
+      "list": [],
+      "slots": 3,
+      "usedSlots": 0
+    },
+    "price": {
+      "market": 42000
+    },
+    "sdp": 70,
+    "seats": 4,
+    "source": {
+      "book": "12V",
+      "page": 15
+    },
+    "speedCombat": 20,
+    "speedNarrative": "60 MPH / 97 KPH"
+  },
+  "effects": [],
+  "flags": {
+    "santa": {
+      "key": "moray",
+      "book": "Vehiclemas",
+      "pool": true,
+      "note": "Погружаемый катер · SP 0.",
+      "sp": 0,
+      "moto": 6,
+      "terrain": "sea"
+    }
+  },
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "cyberpunk-red-core",
+    "systemVersion": "v0.1.3"
+  }
+}

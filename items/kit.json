@@ -1,0 +1,58 @@
+{
+  "_id": "fc7a6161af0dc8ee",
+  "name": "ModBall Construction Kit",
+  "type": "gear",
+  "img": "modules/santa/icons/kit.svg",
+  "system": {
+    "amount": 1,
+    "brand": "",
+    "concealable": {
+      "concealable": false,
+      "isConcealed": false
+    },
+    "description": {
+      "value": "<p>Набор для изготовления капсул.</p><p>12 Days of Cutiemas · p. 5</p>"
+    },
+    "equipped": "owned",
+    "favorite": false,
+    "installedItems": {
+      "allowed": false,
+      "allowedTypes": [
+        "itemUpgrade"
+      ],
+      "list": [],
+      "slots": 0,
+      "usedSlots": 0
+    },
+    "isElectronic": false,
+    "price": {
+      "market": 100
+    },
+    "providesHardening": false,
+    "revealed": true,
+    "source": {
+      "book": "12Cute",
+      "page": 5
+    },
+    "usage": "toggled"
+  },
+  "effects": [],
+  "flags": {
+    "santa": {
+      "key": "kit",
+      "book": "Cutiemas",
+      "pool": false,
+      "note": "Набор для изготовления капсул."
+    }
+  },
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "cyberpunk-red-core",
+    "systemVersion": "v0.1.3"
+  }
+}

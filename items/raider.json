@@ -1,0 +1,59 @@
+{
+  "_id": "39678317466df16f",
+  "name": "Highland Defense Ullapool Raider",
+  "type": "vehicle",
+  "img": "modules/santa/icons/raider.svg",
+  "system": {
+    "brand": "",
+    "concealable": {
+      "concealable": false,
+      "isConcealed": false
+    },
+    "description": {
+      "value": "<p>Бронированный рейдер · SP 13.</p><p>12 Days of Vehiclemas · p. 13</p>"
+    },
+    "favorite": false,
+    "installedItems": {
+      "allowed": true,
+      "allowedTypes": [
+        "itemUpgrade"
+      ],
+      "list": [],
+      "slots": 3,
+      "usedSlots": 0
+    },
+    "price": {
+      "market": 32000
+    },
+    "sdp": 35,
+    "seats": 5,
+    "source": {
+      "book": "12V",
+      "page": 13
+    },
+    "speedCombat": 20,
+    "speedNarrative": "60 MPH / 97 KPH"
+  },
+  "effects": [],
+  "flags": {
+    "santa": {
+      "key": "raider",
+      "book": "Vehiclemas",
+      "pool": true,
+      "note": "Бронированный рейдер · SP 13.",
+      "sp": 13,
+      "moto": 6,
+      "terrain": "sea"
+    }
+  },
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "cyberpunk-red-core",
+    "systemVersion": "v0.1.3"
+  }
+}

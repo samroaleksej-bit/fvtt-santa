@@ -1,0 +1,83 @@
+{
+  "_id": "65efdd22c445c8ad",
+  "name": "Nat’s Long-Barreled Pistol",
+  "type": "weapon",
+  "img": "modules/santa/icons/nat.svg",
+  "system": {
+    "ammoVariety": [
+      "vHeavyPistol"
+    ],
+    "attackmod": 0,
+    "brand": "",
+    "canIgnoreArmor": false,
+    "concealable": {
+      "concealable": false,
+      "isConcealed": false
+    },
+    "critFailEffect": "jammed",
+    "damage": "4d6",
+    "description": {
+      "value": "<p>Своя шкала дистанций. См. стр. 3.</p><p>12 Days of REDmas · p. 3</p>"
+    },
+    "dvTable": "DV Pistol",
+    "equipped": "owned",
+    "favorite": false,
+    "fireModes": {
+      "autoFire": 0,
+      "suppressiveFire": false
+    },
+    "handsReq": 1,
+    "ignoreArmorPercent": 0,
+    "ignoreBelowSP": 0,
+    "installedItems": {
+      "allowed": true,
+      "allowedTypes": [
+        "ammo",
+        "itemUpgrade"
+      ],
+      "list": [],
+      "slots": 3,
+      "usedSlots": 0
+    },
+    "isRanged": true,
+    "magazine": {
+      "ammoData": null,
+      "max": 8,
+      "value": 0
+    },
+    "price": {
+      "market": 500
+    },
+    "quality": "excellent",
+    "revealed": true,
+    "rof": 1,
+    "source": {
+      "book": "12RED",
+      "page": 3
+    },
+    "unarmedAutomaticCalculation": true,
+    "usage": "equipped",
+    "usesType": "magazine",
+    "weaponSkill": "Handgun",
+    "weaponType": "vHeavyPistol"
+  },
+  "effects": [],
+  "flags": {
+    "santa": {
+      "key": "nat",
+      "book": "REDmas",
+      "pool": true,
+      "note": "Своя шкала дистанций. См. стр. 3."
+    }
+  },
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "cyberpunk-red-core",
+    "systemVersion": "v0.1.3"
+  }
+}

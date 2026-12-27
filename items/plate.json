@@ -1,0 +1,58 @@
+{
+  "_id": "15b92d6d00a8ce13",
+  "name": "Spare Faceplate",
+  "type": "gear",
+  "img": "modules/santa/icons/plate.svg",
+  "system": {
+    "amount": 1,
+    "brand": "",
+    "concealable": {
+      "concealable": false,
+      "isConcealed": false
+    },
+    "description": {
+      "value": "<p>Запасная лицевая панель.</p><p>12 Days of REDmas · p. 4</p>"
+    },
+    "equipped": "owned",
+    "favorite": false,
+    "installedItems": {
+      "allowed": false,
+      "allowedTypes": [
+        "itemUpgrade"
+      ],
+      "list": [],
+      "slots": 0,
+      "usedSlots": 0
+    },
+    "isElectronic": false,
+    "price": {
+      "market": 100
+    },
+    "providesHardening": false,
+    "revealed": true,
+    "source": {
+      "book": "12RED",
+      "page": 4
+    },
+    "usage": "toggled"
+  },
+  "effects": [],
+  "flags": {
+    "santa": {
+      "key": "plate",
+      "book": "REDmas",
+      "pool": false,
+      "note": "Запасная лицевая панель."
+    }
+  },
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "cyberpunk-red-core",
+    "systemVersion": "v0.1.3"
+  }
+}

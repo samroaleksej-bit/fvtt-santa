@@ -1,0 +1,58 @@
+{
+  "_id": "bffba65a059f3f5a",
+  "name": "Smart Ears",
+  "type": "gear",
+  "img": "modules/santa/icons/ears.svg",
+  "system": {
+    "amount": 1,
+    "brand": "",
+    "concealable": {
+      "concealable": false,
+      "isConcealed": false
+    },
+    "description": {
+      "value": "<p>Носимый аудиоинтерфейс с приёмником.</p><p>12 Days of REDmas · p. 4</p>"
+    },
+    "equipped": "owned",
+    "favorite": false,
+    "installedItems": {
+      "allowed": true,
+      "allowedTypes": [
+        "cyberware"
+      ],
+      "list": [],
+      "slots": 2,
+      "usedSlots": 0
+    },
+    "isElectronic": true,
+    "price": {
+      "market": 1000
+    },
+    "providesHardening": false,
+    "revealed": true,
+    "source": {
+      "book": "12RED",
+      "page": 4
+    },
+    "usage": "equipped"
+  },
+  "effects": [],
+  "flags": {
+    "santa": {
+      "key": "ears",
+      "book": "REDmas",
+      "pool": true,
+      "note": "Носимый аудиоинтерфейс с приёмником."
+    }
+  },
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "cyberpunk-red-core",
+    "systemVersion": "v0.1.3"
+  }
+}

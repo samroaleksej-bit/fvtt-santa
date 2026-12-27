@@ -1,0 +1,59 @@
+{
+  "_id": "30e60f2f32358d5d",
+  "name": "Dazzle Dazzle ModBall",
+  "type": "ammo",
+  "img": "modules/santa/icons/dazzle.svg",
+  "system": {
+    "ablationValue": 0,
+    "amount": 1,
+    "brand": "",
+    "concealable": {
+      "concealable": true,
+      "isConcealed": false
+    },
+    "description": {
+      "value": "<p>Вспышка</p><p>12 Days of Cutiemas · p. 5</p>"
+    },
+    "favorite": false,
+    "overrides": {
+      "autofire": {
+        "minimum": 3,
+        "mode": "none",
+        "value": -1
+      },
+      "damage": {
+        "minimum": "1d6",
+        "mode": "set",
+        "value": "0"
+      }
+    },
+    "price": {
+      "market": 10
+    },
+    "source": {
+      "book": "12Cute",
+      "page": 5
+    },
+    "type": "basic",
+    "variety": "custom"
+  },
+  "effects": [],
+  "flags": {
+    "santa": {
+      "key": "dazzle",
+      "book": "Cutiemas",
+      "pool": false,
+      "note": "Вспышка"
+    }
+  },
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "cyberpunk-red-core",
+    "systemVersion": "v0.1.3"
+  }
+}

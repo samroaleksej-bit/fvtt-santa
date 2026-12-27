@@ -1,0 +1,54 @@
+{
+  "id": "santa",
+  "title": "S.A.N.T.A. • Special Delivery",
+  "description": "Пульт ведущего, доставка и распаковка подарков. Открыть через инструмент с подарком или команду /santa. S.A.N.T.A. is unofficial content provided under the Homebrew Content Policy of R. Talsorian Games and is not approved or endorsed by RTG. This content references materials that are the property of R. Talsorian Games and its licensees.",
+  "version": "0.5.0",
+  "compatibility": {
+    "minimum": "14",
+    "maximum": "14"
+  },
+  "relationships": {
+    "systems": [
+      {
+        "id": "cyberpunk-red-core",
+        "type": "system"
+      }
+    ]
+  },
+  "packs": [
+    {
+      "name": "gifts",
+      "label": "S.A.N.T.A. • Special Delivery",
+      "type": "Item",
+      "system": "cyberpunk-red-core",
+      "path": "packs/gifts",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "fleet",
+      "label": "S.A.N.T.A. • Гараж",
+      "type": "Actor",
+      "system": "cyberpunk-red-core",
+      "path": "packs/fleet",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    }
+  ],
+  "esmodules": [
+    "actions.mjs",
+    "santa.mjs"
+  ],
+  "url": "https://github.com/samroaleksej-bit/fvtt-santa",
+  "authors": [
+    {
+      "name": "samroaleksej-bit",
+      "url": "https://github.com/samroaleksej-bit"
+    }
+  ],
+  "bugs": "https://github.com/samroaleksej-bit/fvtt-santa/issues"
+}

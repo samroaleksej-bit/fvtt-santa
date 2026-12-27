@@ -1,0 +1,59 @@
+{
+  "_id": "33e606893ab5b033",
+  "name": "Dayton M405 AdZep",
+  "type": "vehicle",
+  "img": "modules/santa/icons/ad.svg",
+  "system": {
+    "brand": "",
+    "concealable": {
+      "concealable": false,
+      "isConcealed": false
+    },
+    "description": {
+      "value": "<p>Рекламный дирижабль · SP 0.</p><p>12 Days of Vehiclemas · p. 7</p>"
+    },
+    "favorite": false,
+    "installedItems": {
+      "allowed": true,
+      "allowedTypes": [
+        "itemUpgrade"
+      ],
+      "list": [],
+      "slots": 3,
+      "usedSlots": 0
+    },
+    "price": {
+      "market": 26000
+    },
+    "sdp": 35,
+    "seats": 2,
+    "source": {
+      "book": "12V",
+      "page": 7
+    },
+    "speedCombat": 15,
+    "speedNarrative": "60 MPH / 97 KPH"
+  },
+  "effects": [],
+  "flags": {
+    "santa": {
+      "key": "ad",
+      "book": "Vehiclemas",
+      "pool": true,
+      "note": "Рекламный дирижабль · SP 0.",
+      "sp": 0,
+      "moto": 5,
+      "terrain": "air"
+    }
+  },
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "cyberpunk-red-core",
+    "systemVersion": "v0.1.3"
+  }
+}
